@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { projects } from "@/data/projects";
 import { activeSocials, site } from "@/data/site";
 import { SocialIcon } from "./SocialIcon";
+import { KITTU_EVENT } from "@/components/kittu/KittuMail";
 import { cn } from "@/lib/utils";
 
 type Item = { id: string; label: string; hint?: string; group: string; icon: React.ReactNode; run: () => void };
@@ -60,6 +61,7 @@ export function CommandPalette({ children }: { children: React.ReactNode }) {
         icon: <Moon className="h-4 w-4" />,
         run: () => setTheme(resolvedTheme === "dark" ? "light" : "dark"),
       },
+      { id: "kittu", label: "Summon Kittu", hint: "he has a letter", group: "Actions", icon: <span aria-hidden>🐈</span>, run: () => window.dispatchEvent(new Event(KITTU_EVENT)) },
       { id: "source", label: "View source", group: "Actions", icon: <ArrowUpRight className="h-4 w-4" />, run: ext(site.source) },
       ...activeSocials
         .filter((s) => s.external)
