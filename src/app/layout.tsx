@@ -11,6 +11,7 @@ import FamilyButton from "@/components/ui/family-button";
 import { ThemeToggle } from "@/components/ui/theme-toggler";
 import { CommandButton, CommandPalette } from "@/components/shell/CommandPalette";
 import { NavTracker } from "@/components/shell/NavTracker";
+import { KittuMail } from "@/components/kittu/KittuMail";
 import { site, socials } from "@/data/site";
 
 const quicksand = localFont({
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <MotionProvider>
             <CommandPalette>
               <NavTracker />
+              <KittuMail />
               <div className="absolute pointer-events-none">
                 <div className="background-image" />
               </div>
