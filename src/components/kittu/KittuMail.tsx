@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { site } from "@/data/site";
 import { Kittu, type KittuMood } from "./Kittu";
+import { KittuCat } from "./KittuCat";
 
 /**
  * Easter egg: after a minute on the site, Kittu (Outpost's coach) walks in from the bottom-left
@@ -31,88 +32,15 @@ const safe = <T,>(fn: () => T, fallback: T) => {
   }
 };
 
+/** The letter, sized to sit in Kittu's mouth (usable inside another SVG). */
 function Envelope() {
   return (
-    <svg viewBox="0 0 64 44" className="h-full w-full drop-shadow-md" aria-hidden>
+    <svg viewBox="0 0 64 44" width="46" height="32" overflow="visible" aria-hidden>
       <rect x="1.5" y="1.5" width="61" height="41" rx="4" fill="#fffaf2" stroke="#7a4f2a" strokeWidth="2.5" />
       <path d="M3 4 L32 25 L61 4" fill="none" stroke="#7a4f2a" strokeWidth="2.5" strokeLinejoin="round" />
       <circle cx="32" cy="25" r="7" fill="#d24a4a" stroke="#a33434" strokeWidth="1.5" />
       <path d="M29.2 24.2 a2 2 0 0 1 2.8 -1.6 a2 2 0 0 1 2.8 1.6 q0 2 -2.8 4 q-2.8 -2 -2.8 -4Z" fill="#fff4e8" />
     </svg>
-  );
-}
-
-const FUR = "#f3d5b0";
-const FUR_SHADE = "#e2b88a";
-const FUR_LIGHT = "#fbe9d3";
-
-/**
- * Kittu's whole body: Outpost's Kittu head on a fluffy body with four legs and a tail.
- * He faces right by default (walking in from the left); `facing="left"` mirrors him to walk off.
- */
-function KittuBody({ mood, walking, letter, facing = "right", reduce }: { mood: KittuMood; walking: boolean; letter: boolean; facing?: "left" | "right"; reduce: boolean | null }) {
-  const step = walking && !reduce;
-  return (
-    <div className="relative h-[112px] w-[150px]" style={{ transform: facing === "left" ? "scaleX(-1)" : undefined }}>
-      {/* Legs, behind the body. Diagonal pairs swing together, like a real trot. */}
-      {[
-        { left: 30, phase: 0 },
-        { left: 46, phase: 1 },
-        { left: 82, phase: 1 },
-        { left: 98, phase: 0 },
-      ].map((l, i) => (
-        <motion.span
-          key={i}
-          className="absolute bottom-0 block h-[28px] w-[12px] origin-top rounded-b-full border-2 border-t-0"
-          style={{ left: l.left, background: FUR, borderColor: FUR_SHADE }}
-          animate={step ? { rotate: l.phase ? [18, -18, 18] : [-18, 18, -18] } : { rotate: 0 }}
-          transition={step ? { duration: 0.5, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
-        />
-      ))}
-
-      {/* Body and tail */}
-      <motion.svg
-        viewBox="0 0 120 70"
-        className="absolute bottom-[14px] left-0 h-[70px] w-[120px] overflow-visible"
-        aria-hidden
-        animate={step ? { y: [0, -2, 0] } : { y: 0 }}
-        transition={step ? { duration: 0.25, repeat: Infinity, ease: "easeInOut" } : { duration: 0.2 }}
-      >
-        <motion.g
-          style={{ originX: "22px", originY: "36px" }}
-          animate={{ rotate: walking ? [-6, 10, -6] : [-4, -18, -4] }}
-          transition={{ duration: walking ? 0.5 : 1.8, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <path d="M24 36 C 8 32, 2 16, 10 2" fill="none" stroke={FUR_SHADE} strokeWidth="13" strokeLinecap="round" />
-          <path d="M24 36 C 8 32, 2 16, 10 2" fill="none" stroke={FUR} strokeWidth="9" strokeLinecap="round" />
-        </motion.g>
-        <ellipse cx="62" cy="40" rx="44" ry="22" fill={FUR} stroke={FUR_SHADE} strokeWidth="2.5" />
-        <ellipse cx="68" cy="48" rx="28" ry="10" fill={FUR_LIGHT} />
-        <path d="M40 24 q4 6 0 12 M52 20 q4 7 0 14" stroke={FUR_SHADE} strokeWidth="2.2" fill="none" strokeLinecap="round" opacity=".7" />
-      </motion.svg>
-
-      {/* Head at the front, bobbing as he walks */}
-      <motion.div
-        className="absolute left-[64px] top-0 h-[84px] w-[84px]"
-        animate={step ? { y: [0, -3, 0], rotate: [-2, 2, -2] } : { y: 0, rotate: 0 }}
-        transition={step ? { duration: 0.5, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
-      >
-        {/* Un-mirror the face so the smirk and highlights stay the right way round */}
-        <div style={{ transform: facing === "left" ? "scaleX(-1)" : undefined }}>
-          <Kittu mood={mood} size={84} title="Kittu" />
-        </div>
-        {/* The letter, held in his mouth */}
-        {letter && (
-          <motion.div
-            className="absolute left-[22px] top-[50px] h-[28px] w-[40px]"
-            animate={!walking && !reduce ? { rotate: [-8, 6, -8] } : { rotate: -6 }}
-            transition={{ duration: 1.4, repeat: walking ? 0 : Infinity, ease: "easeInOut" }}
-          >
-            <Envelope />
-          </motion.div>
-        )}
-      </motion.div>
-    </div>
   );
 }
 
@@ -192,7 +120,7 @@ export function KittuMail() {
         {onStage && phase !== "leaving" && (
           <motion.div
             key="kittu"
-            className="fixed bottom-3 left-3 z-[60] md:bottom-5 md:left-6"
+            className="fixed bottom-3 left-1 z-[60] origin-bottom-left scale-[.78] md:bottom-5 md:left-6 md:scale-100"
             initial={reduce ? { opacity: 0 } : { x: -260 }}
             animate={reduce ? { opacity: 1 } : { x: 0 }}
             exit={{ opacity: 0, transition: { duration: 0 } }}
@@ -207,7 +135,7 @@ export function KittuMail() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={open}
-                  className="absolute bottom-[118px] left-[56px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-left text-sm font-semibold text-[#5a3a1e] shadow-lg"
+                  className="absolute bottom-[150px] left-[70px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-left text-sm font-semibold text-[#5a3a1e] shadow-lg"
                 >
                   Psst. Mail for the recruiter.
                 </motion.button>
@@ -221,7 +149,7 @@ export function KittuMail() {
               }}
               className="relative block rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
             >
-              <KittuBody mood={mood} walking={walking} letter={phase !== "open"} reduce={reduce} />
+              <KittuCat mood={mood} pose={walking && !reduce ? "walk" : "idle"} letter={phase !== "open" ? <Envelope /> : undefined} />
             </button>
           </motion.div>
         )}
@@ -313,7 +241,7 @@ export function KittuMail() {
         {phase === "leaving" && (
           <motion.div
             key="kittu-leaving"
-            className="fixed bottom-3 left-3 z-[60] md:bottom-5 md:left-6"
+            className="fixed bottom-3 left-1 z-[60] origin-bottom-left scale-[.78] md:bottom-5 md:left-6 md:scale-100"
             initial={{ x: 0 }}
             animate={reduce ? { opacity: 0 } : { x: -300 }}
             transition={{ delay: 1.1, duration: reduce ? 0.3 : 1.6, ease: "easeIn" }}
@@ -322,12 +250,12 @@ export function KittuMail() {
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute bottom-[118px] left-[56px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-sm font-semibold text-[#5a3a1e] shadow-lg"
+              className="absolute bottom-[150px] left-[70px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-sm font-semibold text-[#5a3a1e] shadow-lg"
             >
               {mood === "party" ? "Purr-fect. My work here is done." : mood === "sad" ? "Fine. I'll be under the desk." : "Your loss, human."}
             </motion.div>
             <motion.div initial={{ opacity: 1 }} animate={{ opacity: 1 }}>
-              <KittuBody mood={mood} walking={!reduce} letter={false} facing="left" reduce={reduce} />
+              <KittuCat mood={mood} pose={reduce ? "idle" : "walk"} facing="left" />
             </motion.div>
           </motion.div>
         )}
