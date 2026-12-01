@@ -166,7 +166,7 @@ function Brows({ mood }: { mood: KittuMood }) {
   return null;
 }
 
-export function Kittu({ mood = "neutral", size = 64, className = "", title }: { mood?: KittuMood; size?: number; className?: string; title?: string }) {
+export function Kittu({ mood = "neutral", size = 64, className = "", title, faceOnly = false }: { mood?: KittuMood; size?: number; className?: string; title?: string; faceOnly?: boolean }) {
   const earsBack = mood === "shocked" || mood === "worried" || mood === "sad";
   const puffed = mood === "shocked";
   const earTilt = earsBack ? 14 : mood === "thinking" ? -4 : 0;
@@ -190,8 +190,8 @@ export function Kittu({ mood = "neutral", size = 64, className = "", title }: { 
         </radialGradient>
       </defs>
 
-      {/* Chest ruff */}
-      <path d={fluff(100, 182, puffed ? 78 : 70, 40, 11, 0.12, 0.2)} fill={C.furLight} stroke={C.furShade} strokeWidth="1.5" />
+      {/* Chest ruff (left off when the head sits on a body) */}
+      {!faceOnly && <path d={fluff(100, 182, puffed ? 78 : 70, 40, 11, 0.12, 0.2)} fill={C.furLight} stroke={C.furShade} strokeWidth="1.5" />}
 
       {/* Ears */}
       <g transform={`rotate(${-earTilt} 62 70)`}>
