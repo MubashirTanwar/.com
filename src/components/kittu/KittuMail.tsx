@@ -35,7 +35,7 @@ const safe = <T,>(fn: () => T, fallback: T) => {
 /** The letter, sized to sit in Kittu's mouth (usable inside another SVG). */
 function Envelope() {
   return (
-    <svg viewBox="0 0 64 44" width="46" height="32" overflow="visible" aria-hidden>
+    <svg viewBox="0 0 64 44" width="58" height="40" overflow="visible" aria-hidden>
       <rect x="1.5" y="1.5" width="61" height="41" rx="4" fill="#fffaf2" stroke="#7a4f2a" strokeWidth="2.5" />
       <path d="M3 4 L32 25 L61 4" fill="none" stroke="#7a4f2a" strokeWidth="2.5" strokeLinejoin="round" />
       <circle cx="32" cy="25" r="7" fill="#d24a4a" stroke="#a33434" strokeWidth="1.5" />
@@ -135,7 +135,7 @@ export function KittuMail() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={open}
-                  className="absolute bottom-[150px] left-[70px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-left text-sm font-semibold text-[#5a3a1e] shadow-lg"
+                  className="absolute bottom-[168px] left-[80px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-left text-sm font-semibold text-[#5a3a1e] shadow-lg"
                 >
                   Psst. Mail for the recruiter.
                 </motion.button>
@@ -250,7 +250,7 @@ export function KittuMail() {
             <motion.div
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              className="absolute bottom-[150px] left-[70px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-sm font-semibold text-[#5a3a1e] shadow-lg"
+              className="absolute bottom-[168px] left-[80px] w-max max-w-[220px] rounded-2xl rounded-bl-sm border border-[#e2b88a] bg-[#fffaf2] px-3 py-2 text-sm font-semibold text-[#5a3a1e] shadow-lg"
             >
               {mood === "party" ? "Purr-fect. My work here is done." : mood === "sad" ? "Fine. I'll be under the desk." : "Your loss, human."}
             </motion.div>
