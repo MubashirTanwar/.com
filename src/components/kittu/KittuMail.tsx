@@ -9,14 +9,14 @@ import { Kittu, type KittuMood } from "./Kittu";
 import { KittuCat } from "./KittuCat";
 
 /**
- * Easter egg: after a minute on the site, Kittu (Outpost's coach) walks in from the bottom-left
+ * Easter egg: after 30 seconds on the site, Kittu (Outpost's coach) walks in from the bottom-left
  * with a letter in his mouth. Opening it is Kittu pitching me to whoever's hiring.
  *
  * Shows once per session; "Not hiring" keeps him away for a week. `?kittu` in the URL, or
  * "Summon Kittu" in the ⌘K menu, brings him in straight away.
  */
 
-const DELAY_MS = 60_000;
+const DELAY_MS = 30_000;
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
 const KEY_SEEN = "kittu-seen";
 const KEY_SNOOZE = "kittu-snoozed-until";
