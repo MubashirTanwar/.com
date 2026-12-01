@@ -101,10 +101,10 @@ export function KittuCat({ mood, pose, facing = "right", letter, width = 190 }: 
 
         {/* Outpost's Kittu head, sitting where the tutorial cat's head was */}
         <g className="kc-head">
-          <g transform="translate(258 54)">
+          <g transform="translate(270 66)">
             <Kittu mood={mood} size={188} title="Kittu" faceOnly />
           </g>
-          {letter && <g transform="translate(322 170) rotate(-6)">{letter}</g>}
+          {letter && <g transform="translate(334 182) rotate(-6)">{letter}</g>}
         </g>
       </g>
     </svg>
