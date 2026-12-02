@@ -1,11 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { FileText, Mail, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import { site } from "@/data/site";
-import { Kittu, type KittuMood } from "./Kittu";
+import { type KittuMood } from "./Kittu";
+import { KittuLetter } from "./KittuLetter";
 import { KittuCat } from "./KittuCat";
 
 /**
@@ -171,66 +171,24 @@ export function KittuMail() {
               aria-modal="true"
               aria-labelledby="kittu-letter-title"
               onClick={(e) => e.stopPropagation()}
-              initial={{ y: 40, rotate: -2, opacity: 0 }}
-              animate={{ y: 0, rotate: 0, opacity: 1 }}
+              initial={{ y: 60, rotate: -6, opacity: 0 }}
+              animate={{ y: 0, rotate: -1, opacity: 1 }}
               exit={{ y: 30, opacity: 0 }}
               transition={{ type: "spring", damping: 22, stiffness: 260 }}
-              className="relative w-full max-w-md rounded-3xl border-2 border-[#7a4f2a] bg-[#fffaf2] p-6 text-[#3b2716] shadow-2xl md:p-7"
-              style={{ backgroundImage: "repeating-linear-gradient(transparent 0 31px, rgba(122,79,42,.08) 31px 32px)" }}
+              className="w-full max-w-[600px]"
             >
-              <button
+              <KittuLetter
                 ref={closeRef}
-                onClick={() => leave("unimpressed")}
-                aria-label="Close the letter"
-                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#e2b88a] text-[#7a4f2a] hover:bg-[#f3d5b0]/40"
-              >
-                <X className="h-4 w-4" />
-              </button>
-
-              <div className="flex items-center gap-3">
-                <Kittu mood="smug" size={64} title="Kittu, looking smug" />
-                <div>
-                  <p className="text-xs uppercase tracking-[0.2em] text-[#a0724a]">To: whoever&apos;s hiring</p>
-                  <h2 id="kittu-letter-title" className="text-xl font-bold">
-                    A word from Kittu
-                  </h2>
-                </div>
-              </div>
-
-              <div className="mt-5 space-y-3 leading-[32px]">
-                <p>I review chess games for a living. I&apos;ve reviewed this human. Verdict: <b>hire him.</b></p>
-                <ul className="space-y-1">
-                  <li>🐟 He built Prana&apos;s live chat and calls: 150+ chats at once, under 200ms.</li>
-                  <li>🐟 He replaced a $1,000/month Salesforce bill with his own CRM.</li>
-                  <li>🐟 He built me a whole chess app. Two AI agents. I&apos;m the cute one.</li>
-                </ul>
-                <p>He also fetches. Mostly APIs.</p>
-                <p className="text-right italic">— Kittu, who takes his commission in fish</p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                <a
-                  href={`mailto:${site.email}?subject=${encodeURIComponent("Kittu sent me")}`}
-                  onClick={() => {
-                    track("kittu_email");
-                    setTimeout(() => leave("party"), 300);
-                  }}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#7a4f2a] px-4 py-2 text-sm font-semibold text-[#fffaf2] hover:bg-[#5a3a1e]"
-                >
-                  <Mail className="h-4 w-4" /> Email him
-                </a>
-                <a
-                  href={site.resumePdf}
-                  download
-                  onClick={() => track("kittu_resume")}
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#7a4f2a] px-4 py-2 text-sm font-semibold text-[#7a4f2a] hover:bg-[#f3d5b0]/40"
-                >
-                  <FileText className="h-4 w-4" /> Resume
-                </a>
-                <button onClick={snooze} className="ml-auto px-2 py-2 text-sm text-[#a0724a] underline-offset-4 hover:underline">
-                  Not hiring
-                </button>
-              </div>
+                email={site.email}
+                resume={site.resumePdf}
+                onEmail={() => {
+                  track("kittu_email");
+                  setTimeout(() => leave("party"), 300);
+                }}
+                onResume={() => track("kittu_resume")}
+                onNotHiring={snooze}
+                onClose={() => leave("unimpressed")}
+              />
             </motion.div>
           </motion.div>
         )}
