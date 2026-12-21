@@ -5,10 +5,34 @@ export const GOODREADS_PROFILE = "https://www.goodreads.com/user/show/188130437-
 export type Book = { title: string; author?: string; url: string; cover?: string };
 
 /**
+ * What I'm reading, kept by hand. Goodreads now puts its pages behind an Amazon bot check
+ * (it answers server requests with an empty 202), so the live read below usually fails;
+ * this list is shown whenever it does. Update it when you switch books.
+ */
+export const READING_FALLBACK: Book[] = [
+  {
+    title: "सूरज का सातवाँ घोड़ा",
+    author: "Dharamvir Bharati",
+    url: "https://www.goodreads.com/book/show/6720421",
+    cover: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1357204311l/6720421.jpg",
+  },
+  {
+    title: "Stalingrad: The Fateful Siege, 1942–1943",
+    author: "Antony Beevor",
+    url: GOODREADS_PROFILE,
+  },
+];
+
+/**
  * Goodreads turned off its public shelf RSS, so this reads the "Currently Reading"
- * box on the public profile page. If the markup changes it returns [] and the card hides.
+ * box on the public profile page, and falls back to READING_FALLBACK when that fails.
  */
 export async function getCurrentlyReading(): Promise<Book[]> {
+  const live = await readProfile();
+  return live.length ? live : READING_FALLBACK;
+}
+
+async function readProfile(): Promise<Book[]> {
   try {
     const res = await fetch(GOODREADS_PROFILE, { headers: { "User-Agent": UA }, next: { revalidate: 3600 } });
     if (!res.ok) return [];
