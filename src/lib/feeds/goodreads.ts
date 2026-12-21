@@ -11,15 +11,22 @@ export type Book = { title: string; author?: string; url: string; cover?: string
  */
 export const READING_FALLBACK: Book[] = [
   {
-    title: "सूरज का सातवाँ घोड़ा",
-    author: "Dharamvir Bharati",
-    url: "https://www.goodreads.com/book/show/6720421",
-    cover: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1357204311l/6720421.jpg",
+    title: "How to Win at Chess, Next Level",
+    author: "Levy Rozman",
+    url: "https://www.goodreads.com/book/show/246254423-how-to-win-at-chess-next-level",
+    cover: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1773803159l/246254423.jpg",
   },
   {
-    title: "Stalingrad: The Fateful Siege, 1942–1943",
-    author: "Antony Beevor",
-    url: GOODREADS_PROFILE,
+    title: "The Picture of Dorian Gray",
+    author: "Oscar Wilde",
+    url: "https://www.goodreads.com/book/show/489732.The_Picture_of_Dorian_Gray",
+    cover: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1454087681l/489732.jpg",
+  },
+  {
+    title: "Nirmala",
+    author: "Munshi Premchand",
+    url: "https://www.goodreads.com/book/show/694207.Nirmala",
+    cover: "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1355867685l/694207.jpg",
   },
 ];
 
