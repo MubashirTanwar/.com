@@ -32,10 +32,10 @@ export async function OffTheClock() {
             <SocialIcon icon="goodreads" className="h-3.5 w-3.5" /> Currently reading
             <Corner />
           </p>
-          <ul className="mt-5 space-y-3">
-            {books.slice(0, 3).map((b) => (
+          <ul className="mt-5 space-y-4">
+            {books.slice(0, 2).map((b) => (
               <li key={b.url} className="flex gap-4">
-                {b.cover && <Image src={b.cover} alt="" width={64} height={96} className="h-[72px] w-12 shrink-0 rounded-md object-cover shadow-sm" />}
+                {b.cover && <Image src={b.cover} alt="" width={64} height={96} className="h-24 w-16 shrink-0 rounded-md object-cover shadow-sm" />}
                 <div className="min-w-0">
                   <p className={cn("leading-snug line-clamp-3", title)}>{b.title}</p>
                   {b.author && <p className="mt-1 text-sm text-stone-500">{b.author}</p>}
